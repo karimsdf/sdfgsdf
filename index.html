@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karim | Premium Scooter Repair</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --neon-purple: #BC13FE;
+            --electric-blue: #00E5FF;
+            --dark-bg: #050505;
+            --card-bg: #111111;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: var(--dark-bg);
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .nav-logo { font-family: 'Orbitron', sans-serif; text-transform: uppercase; }
+
+        /* Анимированный самокат */
+        #floating-scooter {
+            position: fixed;
+            top: 40%;
+            left: -100px;
+            width: 60px;
+            z-index: 100;
+            pointer-events: none;
+            animation: moveAcross 12s linear infinite;
+            filter: drop-shadow(0 0 5px var(--neon-purple));
+        }
+
+        @keyframes moveAcross {
+            0% { left: -100px; transform: scaleX(1); }
+            48% { transform: scaleX(1); }
+            50% { left: 110%; transform: scaleX(-1); }
+            98% { transform: scaleX(-1); }
+            100% { left: -100px; transform: scaleX(1); }
+        }
+
+        /* Герой */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://unsplash.com');
+            background-size: cover;
+            border-bottom: 2px solid var(--neon-purple);
+        }
+
+        /* УМЕНЬШЕННЫЙ ЗАГОЛОВОК */
+        .hero h1 { 
+            font-size: 2.2rem; /* Было 3.5rem */
+            color: var(--neon-purple); 
+            text-shadow: 0 0 20px var(--neon-purple);
+            padding: 0 20px;
+        }
+        
+        .hero p { font-size: 1rem; color: var(--electric-blue); letter-spacing: 2px; margin-top: 10px; }
+
+        /* Галерея */
+        .scooter-gallery {
+            display: flex;
+            gap: 15px;
+            padding: 20px;
+            overflow-x: auto;
+            background: #000;
+        }
+        .scooter-gallery img {
+            width: 250px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid var(--neon-purple);
+            flex-shrink: 0;
+        }
+
+        /* Карточки */
+        .section { padding: 100px 10%; text-align: center; }
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 50px 30px;
+            border: 1px solid #222;
+            transition: 0.4s;
+            position: relative;
+        }
+        .card:hover { 
+            border-color: var(--neon-purple); 
+            box-shadow: 0 0 30px rgba(188, 19, 254, 0.2);
+            transform: translateY(-10px); 
+        }
+
+        .card-icon { font-size: 3rem; margin-bottom: 20px; display: block; }
+
+        /* Кнопки */
+        .btn {
+            background: transparent;
+            border: 2px solid var(--neon-purple);
+            color: var(--neon-purple);
+            padding: 12px 35px;
+            font-family: 'Orbitron';
+            cursor: pointer;
+            position: relative;
+            margin-top: 25px;
+            transition: 0.3s;
+            overflow: hidden;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .scooter-ride-icon {
+            position: absolute;
+            left: -40px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 25px;
+            transition: 0.5s ease;
+        }
+
+        .btn:hover { padding-left: 50px; background: var(--neon-purple); color: white; }
+        .btn:hover .scooter-ride-icon { left: 15px; filter: brightness(0) invert(1); }
+
+        .about-text { max-width: 700px; margin: 0 auto; line-height: 1.8; font-size: 1.1rem; }
+        .highlight { color: var(--neon-purple); font-weight: bold; }
+
+        @media (max-width: 768px) { .hero h1 { font-size: 1.8rem; } }
+    </style>
+</head>
+<body>
+
+    <div id="floating-scooter">
+        <svg viewBox="0 0 24 24" fill="#BC13FE" xmlns="http://w3.org">
+            <path d="M15.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM5 20c0 1.1.9 2 2 2s2-.9 2-2c0-1.1-.9-2-2-2s-2 .9-2 2zm12 0c0 1.1.9 2 2 2s2-.9 2-2c0-1.1-.9-2-2-2s-2 .9-2 2zm.2-6.7c-.4-.1-.8.2-.9.6l-.3 1.1H7c-1.4 0-2.6-1-2.9-2.3L2.8 5.7c-.1-.4-.5-.7-.9-.7H1v2h.4l1.1 5.3c.5 2.1 2.3 3.7 4.5 3.7H17l.4 1.5c.1.3.4.5.7.5H23v-2h-1.5l-1.6-6.1c-.2-.7-.8-1.2-1.5-1.4l-4.2-1.1c-.6-.2-1.2.2-1.4.8l-.8 2.5c-.2.6.2 1.2.8 1.4l4 .9z"/>
+        </svg>
+    </div>
+
+    <section class="hero">
+        <h1>Karim: Premium Scooter Repair</h1>
+        <p>ЭКСПЕРТНЫЙ РЕМОНТ В ТВОЕМ ГОРОДЕ</p>
+         <p>Альметьевск-Казань-Уфа-Питер</p>
+    </section>
+    <!-- Сетка с городами -->
+        <div class="hero-grid">
+            <!-- Альметьевск -->
+            <div class="city-box" style="background-image: url('https://lookmytrips.com')"></div>
+            <!-- Казань -->
+            <div class="city-box" style="background-image: url('https://ytimg.com')"></div>
+            <!-- Уфа -->
+            <div class="city-box" style="background-image: url('https://proufu.ru')"></div>
+            <!-- Питер -->
+            <div class="city-box" style="background-image: url('https://d-cd.net')"></div>
+        </div>
+
+    <div class="scooter-gallery">
+        <img src="https://play-lh.googleusercontent.com/WMzdabolK1Lgc_RV5JM2lUvKDMF1317-vwRRICvJ6Q_-6GL9EvAdg3LGTirVEiVvjNZa=w240-h480-rw" alt="Scooter brand">
+        <img src="https://modelforce.eu/wp-content/uploads/2022/11/dualtron-logo.jpg" alt="Scooter brand">
+        <img src="https://cdn1.ozonusercontent.com/s3/product-service-meta-media/6995b39b-f8d1-48a0-aa19-a7b2134cce5b.jpg" alt="Scooter brand">
+        <img src="https://gyroperm.ru/upload/iblock/81f/aa358d484c3519c8081041ae1bd70227.png" alt="Scooter brand">
+    </div>
+
+    <section class="section">
+        <h2>Услуги</h2>
+        <div class="cards-container">
+            <!-- Механика -->
+            <div class="card">
+                <span class="card-icon">🔧</span>
+                <h3>Механизмы</h3>
+                <p>Тормоза, подвеска, шиномонтаж и устранение люфтов. Каждая деталь будет работать как часы.</p>
+                <!-- Ссылка на фото механики -->
+                <a href="https://static.tildacdn.com/tild6662-6537-4239-a235-616264383338/5t4tkljdd8ws8csg88ck.jpeg" target="_blank" class="btn">
+                    <img src="https://static.tildacdn.com/tild6662-6537-4239-a235-616264383338/5t4tkljdd8ws8csg88ck.jpeg" class="scooter-ride-icon" alt="icon">
+                    Подробнее
+                </a>
+            </div>
+
+            <!-- Электрика -->
+            <div class="card">
+                <span class="card-icon">⚡🔌</span>
+                <h3>Электрика</h3>
+                <p>Ремонт аккумуляторов, контроллеров и замена проводки. Твой самокат не подведет на скорости.</p>
+                <!-- Ссылка на фото электрики -->
+                <a href="https://red-drive.ru/wp-content/uploads/2023/05/0122f2e4ac4611ed8e6efa163e5c703c_a18fce4206ae11ee9603fa163e5c703c.jpg" target="_blank" class="btn">
+                    <img src="https://red-drive.ru/wp-content/uploads/2023/05/0122f2e4ac4611ed8e6efa163e5c703c_a18fce4206ae11ee9603fa163e5c703c.jpg" class="scooter-ride-icon" alt="icon">
+                    Подробнее
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: #080808;">
+        <h2>О Мастере</h2>
+        <div class="about-text">
+            Настоящий <span class="highlight">Красавчик</span> в деле ремонта. Кариму 17 лет, и он знает 
+            каждый вольт и каждый винтик вашего электросамоката. Стиль, молодость и технический перфекционизм.
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 data-aos="fade-down">Связаться с Каримом</h2>
+        <form style="max-width: 500px; margin: 40px auto;" data-aos="flip-up">
+            <input type="text" placeholder="Ваше имя">
+            <input type="email" placeholder="Email или Телефон">
+            <textarea placeholder="Опишите проблему вашего самоката..."></textarea>
+            <button type="submit" class="btn">Отправить заявку</button>
+        </form>
+    </section>
+
+    <script src="https://unpkg.com"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+    </script>
+</body>
+</html>
